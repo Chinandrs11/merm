@@ -1,0 +1,119 @@
+
+<html>
+<head></head>
+<body>
+<div class="container">
+    <h1>Registro de Usuario</h1>
+    <div class="form-box">
+        <input type="text" id="inputnombre" placeholder="Escriba el nombre">
+        <input type="email" id="inputemail" placeholder="Escriba el email">
+        <input type="password" id="inputpassword" placeholder="Escriba el password">
+        <input type="button" value="Registrar" onclick="registrar()">
+    </div>
+</div>
+<script>
+async function registrar()
+{
+const datos = {
+nombre: document.getElementById("inputnombre").value,
+email: document.getElementById("inputemail").value,
+clave: document.getElementById("inputpassword").value
+};
+const respuesta = await fetch('/api/usuarios', {
+method: 'POST',
+headers: {
+'Content-Type': 'application/json'
+},
+body: JSON.stringify(datos)
+});
+if (!respuesta.ok) {
+const error = await respuesta.json();
+throw new Error(error.error || 'Error en la solicitud');
+}
+const resultado = await respuesta.json();
+console.log('Usuario creado con fetch:', resultado);
+alert('Usuario registrado exitosamente');
+}
+</script>
+<style>
+body {
+    font-family: Arial, sans-serif; 
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 400px;
+    margin: 50px auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.form-box {
+    margin-top: 20px;
+}
+
+input[type="text"],
+input[type="email"],    
+input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+input[type="button"] {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+input[type="button"]:hover {
+    background-color: #218838;
+}
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus {
+    border: 2px solid #007bff;
+    outline: none;
+}
+    
+h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+h1, p {
+    color: #333;
+}
+p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+p {
+    margin: 10px 0;
+}
+footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #666;
+}
+
+footer a {
+    color: #007bff;
+    text-decoration: none;
+}
+footer a:hover {
+    text-decoration: underline;
+}
+
+</style>
+
+</body>
+</html>
